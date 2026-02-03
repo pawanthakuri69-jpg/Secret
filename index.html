@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will You Be My Valentine? 💝</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Mobile-First Design */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff8fa3;
+            --accent-color: #ffafbd;
+            --text-color: #333;
+            --light-text: #fff;
+            --shadow: 0 4px 20px rgba(255, 77, 109, 0.25);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            padding: 25px 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            margin: 10px 0;
+        }
+
+        /* Header Section */
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .heart-animation {
+            font-size: 70px;
+            color: var(--primary-color);
+            animation: heartbeat 1.2s ease-in-out infinite;
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            margin-bottom: 10px;
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Photo Section */
+        .photo-section {
+            margin: 25px 0;
+        }
+
+        .photo-frame {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto;
+            border: 6px solid var(--primary-color);
+            border-radius: 50%;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 70px;
+            color: var(--light-text);
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.3);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Message Section */
+        .message-box {
+            background: linear-gradient(135deg, #fff5f7, #fff);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .message-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .message-text:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Input Section */
+        .input-section {
+            margin: 25px 0;
+        }
+
+        .name-input {
+            width: 100%;
+            max-width: 280px;
+            padding: 16px 20px;
+            font-size: 1.1rem;
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            text-align: center;
+            margin: 0 auto;
+            display: block;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.2);
+        }
+
+        .name-input::placeholder {
+            color: #aaa;
+        }
+
+        /* Buttons Section */
+        .buttons-section {
+            margin: 30px 0 20px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            max-width: 280px;
+            margin: 15px auto;
+            padding: 18px 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            z-index: 1;
+        }
+
+        .yes-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .yes-btn:active::after {
+            opacity: 1;
+        }
+
+        .no-btn {
+            background: #f8f9fa;
+            color: #666;
+            border: 2px solid #e9ecef;
+        }
+
+        /* Hidden Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            animation: slideIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.4);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .success-message h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        /* Mobile Controls */
+        .mobile-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* Mobile Optimized Animations */
+        @media (max-width: 480px) {
+            .mobile-container {
+                padding: 20px 15px;
+                border-radius: 20px;
+            }
+
+            .heart-animation {
+                font-size: 60px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .photo-frame {
+                width: 150px;
+                height: 150px;
+                font-size: 60px;
+            }
+
+            .message-box {
+                padding: 15px;
+            }
+
+            .message-text {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 16px 25px;
+                font-size: 1.1rem;
+                max-width: 250px;
+            }
+
+            .name-input {
+                padding: 14px 18px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Very Small Devices */
+        @media (max-width: 360px) {
+            .mobile-container {
+                padding: 15px 12px;
+            }
+
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            .photo-frame {
+                width: 130px;
+                height: 130px;
+            }
+
+            .btn {
+                max-width: 100%;
+            }
+        }
+
+        /* Landscape Mode */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding: 10px;
+            }
+
+            .mobile-container {
+                padding: 15px;
+                max-width: 90%;
+            }
+
+            .photo-frame {
+                width: 100px;
+                height: 100px;
+                font-size: 50px;
+            }
+
+            .message-box {
+                margin: 10px 0;
+                padding: 12px;
+            }
+
+            .buttons-section {
+                margin: 15px 0;
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            .mobile-container {
+                background: rgba(30, 30, 30, 0.95);
+                color: #f0f0f0;
+            }
+
+            .message-box {
+                background: rgba(40, 40, 40, 0.9);
+                color: #e0e0e0;
+            }
+
+            .name-input {
+                background: #2a2a2a;
+                color: white;
+                border-color: #444;
+            }
+
+            .no-btn {
+                background: #2a2a2a;
+                color: #ccc;
+                border-color: #444;
+            }
+        }
+
+        /* Safari/iOS Specific */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                min-height: -webkit-fill-available;
+            }
+            
+            .btn {
+                -webkit-appearance: none;
+            }
+        }
+
+        /* Android Chrome */
+        @supports (-webkit-tap-highlight-color: transparent) {
+            .btn:active, .control-btn:active {
+                opacity: 0.8;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .loading.active {
+            display: flex;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--accent-color);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            display: none;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--primary-color);
+            top: -10px;
+        }
+
+        /* Swipe Hint */
+        .swipe-hint {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .swipe-hint {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+        <p>Preparing something special...</p>
+    </div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confetti"></div>
+
+    <!-- Main Container -->
+    <div class="mobile-container">
+        <div class="header">
+            <div class="heart-animation">💖</div>
+            <h1 id="proposal-text">Will You Be My Valentine?</h1>
+            <p class="subtitle">A special question for someone special</p>
+        </div>
+
+        <div class="photo-section">
+            <div class="photo-frame" id="photoFrame">
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+
+        <div class="message-box">
+            <p class="message-text" id="dynamicMessage">Every moment with you feels like a beautiful dream. You've brought so much joy and love into my life.</p>
+            <p class="message-text">Today, I want to ask you the most important question...</p>
+        </div>
+
+        <div class="input-section">
+            <input type="text" 
+                   class="name-input" 
+                   id="valentineName" 
+                   placeholder="Your name here..."
+                   autocomplete="off"
+                   autocapitalize="words">
+            <div style="font-size: 0.9rem; color: #666; margin-top: 10px;">
+                Enter your name for a personalized proposal
+            </div>
+        </div>
+
+        <div class="buttons-section">
+            <button class="btn yes-btn" id="yesBtn" onclick="handleYesClick()">
+                <i class="fas fa-heart"></i> YES, I WILL!
+            </button>
+            <button class="btn no-btn" id="noBtn" ontouchstart="handleNoTouch()" onmouseover="moveNoButton()">
+                <i class="fas fa-question-circle"></i> Let me think...
+            </button>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <h2><i class="fas fa-star"></i> You Said YES! <i class="fas fa-star"></i></h2>
+            <p id="personalizedMessage">This is the beginning of our beautiful journey together! 💕</p>
+            <div style="margin-top: 15px; font-size: 3rem;">
+                🎉🎊🥂
+            </div>
+        </div>
+
+        <div class="mobile-controls">
+            <button class="control-btn" onclick="playMusic()" id="musicBtn">
+                <i class="fas fa-music"></i>
+            </button>
+            <button class="control-btn" onclick="changeTheme()">
+                <i class="fas fa-palette"></i>
+            </button>
+            <button class="control-btn" onclick="shareProposal()">
+                <i class="fas fa-share-alt"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Swipe Hint -->
+    <div class="swipe-hint">
+        <i class="fas fa-hand-pointer"></i> Tap to interact
+    </div>
+
+    <!-- Audio -->
+    <audio id="backgroundMusic" loop>
+        <!-- Add your music file here -->
+        <!-- <source src="romantic-music.mp3" type="audio/mpeg"> -->
+    </audio>
+
+    <script>
+        // DOM Elements
+        const proposalText = document.getElementById('proposal-text');
+        const valentineName = document.getElementById('valentineName');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const successMessage = document.getElementById('successMessage');
+        const personalizedMessage = document.getElementById('personalizedMessage');
+        const dynamicMessage = document.getElementById('dynamicMessage');
+        const loadingScreen = document.getElementById('loading');
+        const confettiContainer = document.getElementById('confetti');
+        const musicBtn = document.getElementById('musicBtn');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+
+        // Messages database
+        const messages = [
+            "Your smile is my favorite thing in the world. Can I see it every day?",
+            "With you, every day feels like Valentine's Day.",
+            "You're the missing piece I've been searching for my whole life.",
+            "My heart beats faster every time I see you.",
+            "I never believed in love at first sight until I met you."
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show loading screen briefly
+            loadingScreen.classList.add('active');
+            
+            // Simulate loading
+            setTimeout(() => {
+                loadingScreen.classList.remove('active');
+                // Trigger initial animation
+                document.querySelector('.mobile-container').style.animation = 'slideIn 0.8s ease';
+            }, 800);
+
+            // Set initial random message
+            updateMessage();
+            
+            // Update proposal text when name changes
+            valentineName.addEventListener('input', updateProposalText);
+            valentineName.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleYesClick();
+                }
+            });
+
+            // Touch-friendly event listeners
+            yesBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.95)';
+            });
+
+            yesBtn.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(1)';
+                handleYesClick();
+            });
+        });
+
+        // Update proposal text with name
+        function updateProposalText() {
+            const name = valentineName.value.trim();
+            if (name) {
+                proposalText.innerHTML = `${name},<br>Will You Be My Valentine?`;
+            } else {
+                proposalText.innerHTML = 'Will You Be My Valentine?';
+            }
+        }
+
+        // Rotate through romantic messages
+        let messageIndex = 0;
+        function updateMessage() {
+            dynamicMessage.textContent = messages[messageIndex];
+            messageIndex = (messageIndex + 1) % messages.length;
+            
+            // Add typing effect
+            dynamicMessage.style.animation = 'none';
+            setTimeout(() => {
+                dynamicMessage.style.animation = 'slideIn 0.5s ease';
+            }, 10);
+        }
+
+        // Set interval to change messages
+        setInterval(updateMessage, 5000);
+
+        // Handle YES button click
+        function handleYesClick() {
+            const name = valentineName.value.trim();
+            const finalName = name || "My Love";
+            
+            // Update success message
+            personalizedMessage.innerHTML = `
+                ${finalName}, you've made this the happiest day of my life! 💖<br><br>
+                I promise to cherish every moment with you and make every day as special as today.
+            `;
+            
+            // Show success message with animation
+            successMessage.style.display = 'block';
+            
+            // Trigger confetti
+            createConfetti();
+            
+            // Change background color
+            document.body.style.background = 'linear-gradient(135deg, #ff4d94, #ff6b6b)';
+            
+            // Add celebration effects
+            document.querySelector('.heart-animation').style.animation = 'heartbeat 0.5s ease-in-out infinite';
+            
+            // Play celebration sound
+            playCelebrationSound();
+            
+            // Hide the buttons
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            
+            // Update photo frame
+            document.querySelector('.photo-frame').innerHTML = '<i class="fas fa-heart-circle-check" style="font-size: 70px;"></i>';
+            
+            // Haptic feedback (if supported)
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 100]);
+            }
+        }
+
+        // Handle NO button interaction
+        let noClicks = 0;
+        const noButtonTexts = [
+            "Are you sure? 💔",
+            "Think about it! 🤔",
+            "Pretty please? 🥺",
+            "You're breaking my heart 💔",
+            "Last chance! 😢",
+            "Okay, I'll wait... ⏳"
+        ];
+
+        function moveNoButton() {
+            if (noClicks >= 5) {
+                noBtn.innerHTML = '<i class="fas fa-heart-broken"></i> Okay, I accept...';
+                noBtn.style.background = 'linear-gradient(135deg, var(--primary-color), var(--secondary-color))';
+                noBtn.style.color = 'white';
+                noBtn.onclick = handleYesClick;
+                noBtn.onmouseover = null;
+                noBtn.ontouchstart = null;
+                return;
+            }
+
+            const button = noBtn;
+            const container = document.querySelector('.mobile-container');
+            const containerRect = container.getBoundingClientRect();
+            const buttonRect = button.getBoundingClientRect();
+            
+            // Calculate new position
+            const maxX = containerRect.width - buttonRect.width - 20;
+            const maxY = containerRect.height - buttonRect.height - 20;
+            
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            // Animate movement
+            button.style.transition = 'transform 0.3s ease-out';
+            button.style.transform = `translate(${newX - button.offsetLeft}px, ${newY - button.offsetTop}px)`;
+            
+            // Update text
+            button.innerHTML = `<i class="fas fa-question-circle"></i> ${noButtonTexts[noClicks]}`;
+            
+            noClicks++;
+            
+            // Reset position after animation
+            setTimeout(() => {
+                button.style.transition = 'transform 0.2s ease';
+                button.style.transform = 'translate(0, 0)';
+            }, 300);
+        }
+
+        // Touch version for mobile
+        function handleNoTouch() {
+            if (noClicks >= 3) {
+                moveNoButton();
+                // Trigger move immediately for touch
+                setTimeout(moveNoButton, 100);
+            } else {
+                moveNoButton();
+            }
+            
+            // Haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            confettiContainer.style.display = 'block';
+            const colors = ['#ff4d6d', '#ff8fa3', '#ffafbd', '#ffd166', '#06d6a0'];
+            
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = confetti.style.width;
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    
+                    confettiContainer.appendChild(confetti);
+                    
+                    // Animation
+                    const animation = confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 3000 + 2000,
+                        easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                    });
+                    
+                    // Remove after animation
+                    animation.onfinish = () => confetti.remove();
+                }, i * 20);
+            }
+        }
+
+        // Play celebration sound
+        function playCelebrationSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log("Audio not supported");
+            }
+        }
+
+        // Music control
+        function playMusic() {
+            if (backgroundMusic.paused) {
+                backgroundMusic.play().catch(e => {
+                    console.log("Autoplay prevented:", e);
+                    musicBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                });
+                musicBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            } else {
+                backgroundMusic.pause();
+                musicBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            }
+        }
+
+        // Change theme
+        let themeIndex = 0;
+        const themes = [
+            ['#ffafbd', '#ffc3a0'],
+            ['#a1c4fd', '#c2e9fb'],
+            ['#ffecd2', '#fcb69f'],
+            ['#84fab0', '#8fd3f4']
+        ];
+
+        function changeTheme() {
+            themeIndex = (themeIndex + 1) % themes.length;
+            document.body.style.background = `linear-gradient(135deg, ${themes[themeIndex][0]}, ${themes[themeIndex][1]})`;
+            
+            // Haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate(30);
+            }
+        }
+
+        // Share proposal
+        function shareProposal() {
+            const name = valentineName.value.trim() || "someone special";
+            const shareText = `I just received a Valentine's proposal! 💝 Will you be my Valentine, ${name}?`;
+            const shareUrl = window.location.href;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Be My Valentine? 💝',
+                    text: shareText,
+                    url: shareUrl
+                });
+            } else {
+                // Fallback for browsers without Web Share API
+                prompt('Copy this link to share:', shareUrl);
+            }
+        }
+
+        // Handle orientation change
+        window.addEventListener('orientationchange', function() {
+            // Brief loading screen on orientation change
+            loadingScreen.classList.add('active');
+            setTimeout(() => {
+                loadingScreen.classList.remove('active');
+            }, 300);
+        });
+
+        // Prevent zoom on double-tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
